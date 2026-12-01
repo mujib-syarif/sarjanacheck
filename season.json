@@ -1,6 +1,8 @@
 {
-  "id": "2026-11",
-  "name": "Hammer Jam · Builder Swarm",
+  "id": "2026-12",
+  "name": "The Winter Hunt",
+  "startDate": "2026-12-01",
+  "endDate": "2027-01-01",
   "heroes": {
     "barbarian king": "assets/heroes/titan_bk_pose01.png",
     "archer queen": "assets/heroes/titan_aq_pose02.png",
@@ -9,5 +11,32 @@
     "minion prince": "assets/heroes/titan_mp_pose01.png",
     "dragon duke": "assets/heroes/titan_dd_pose04.png"
   },
-  "background": "assets/bg/2026-11-hammer-jam-builder-swarm.jpg"
+  "background": "assets/bg/2026-11-hammer-jam-builder-swarm.jpg",
+  "events": [
+    {
+      "name": "December Clan War League",
+      "start": "2026-12-01",
+      "end": "2026-12-11"
+    },
+    {
+      "name": "Winter Hunt Scenery",
+      "start": "2026-12-03",
+      "end": "2027-01-01"
+    },
+    {
+      "name": "Frost Yeti Mass Troop Event",
+      "start": "2026-12-04",
+      "end": "2026-12-05"
+    },
+    {
+      "name": "Craft Event",
+      "start": "2026-12-09",
+      "end": "2026-12-23"
+    },
+    {
+      "name": "December Clan Games",
+      "start": "2026-12-22",
+      "end": "2026-12-28"
+    }
+  ]
 }
