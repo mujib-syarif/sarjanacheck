@@ -3,15 +3,14 @@
   "name": "The Winter Hunt",
   "startDate": "2026-12-01",
   "endDate": "2027-01-01",
-  "heroes": {
-    "barbarian king": "assets/heroes/titan_bk_pose01.png",
-    "archer queen": "assets/heroes/titan_aq_pose02.png",
-    "grand warden": "assets/heroes/titan_gw_pose03.png",
-    "royal champion": "assets/heroes/titan_rc_pose01.png",
-    "minion prince": "assets/heroes/titan_mp_pose01.png",
-    "dragon duke": "assets/heroes/titan_dd_pose04.png"
+  "theme": {
+    "accent": "#183b68",
+    "accent2": "#28649a",
+    "accent3": "#5b9bc8",
+    "accentDark": "#102b4b",
+    "gold": "#b88a42",
+    "gold2": "#e2c47b"
   },
-  "background": "assets/bg/2026-11-hammer-jam-builder-swarm.jpg",
   "events": [
     {
       "name": "December Clan War League",
