@@ -9400,6 +9400,8 @@ function renderWarLog(log) {
     renderWarLogList();
   }
 
+  startCurrentWarClock();
+
 }
 
 
@@ -9426,39 +9428,48 @@ function normalizeCurrentWarData(raw) {
 
 function formatRemaining(ms) {
 
-  if (ms <= 0) {
-    return 'sebentar lagi';
+  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  const clock = [hours, minutes, seconds]
+    .map(value => String(value).padStart(2, '0'))
+    .join(':');
+
+  return days ? days + ' hari ' + clock : clock;
+
+}
+
+
+/* Countdown berjalan lokal setiap detik tanpa request API tambahan. */
+let currentWarClockInterval = null;
+
+function startCurrentWarClock() {
+
+  if (currentWarClockInterval !== null) {
+    clearInterval(currentWarClockInterval);
+    currentWarClockInterval = null;
   }
 
-  const minutes =
-    Math.floor(ms / 60000);
+  const update = function() {
+    const node = document.getElementById('currentWarTiming');
+    if (!node) return;
 
-  const days =
-    Math.floor(minutes / 1440);
+    const target = Number(node.dataset.warTarget);
+    const label = node.dataset.warLabel || '';
+    const date = node.dataset.warDate || '';
+    if (!Number.isFinite(target)) return;
 
-  const hours =
-    Math.floor((minutes % 1440) / 60);
+    node.textContent = label + ' ' + formatRemaining(target - Date.now()) +
+      (date ? ' · ' + date : '');
+  };
 
-  const mins =
-    minutes % 60;
-
-  const parts = [];
-
-  if (days) {
-    parts.push(days + ' hari');
+  update();
+  const node = document.getElementById('currentWarTiming');
+  if (node && Number.isFinite(Number(node.dataset.warTarget))) {
+    currentWarClockInterval = setInterval(update, 1000);
   }
-
-  if (hours) {
-    parts.push(hours + ' jam');
-  }
-
-  if (!days && (mins || !hours)) {
-    parts.push(
-      (mins || 1) + ' menit'
-    );
-  }
-
-  return parts.join(' ');
 
 }
 
@@ -9696,6 +9707,21 @@ function currentWarSectionHTML(current) {
   const timing =
     currentWarTimingText(war);
 
+  const timingTarget =
+    war.state === 'preparation'
+      ? war.startTime
+      : war.state === 'inWar'
+        ? war.endTime
+        : null;
+
+  const timingLabel =
+    war.state === 'preparation'
+      ? 'Perang dimulai dalam'
+      : 'Berakhir dalam';
+
+  const timingDate = timingTarget ? warLogDate(timingTarget) : '';
+  const timingTargetMs = timingTarget ? new Date(timingTarget).getTime() : NaN;
+
   const lists = [
     [war.clan,  'cw-mine'],
     [war.opponent, 'cw-enemy']
@@ -9710,7 +9736,9 @@ function currentWarSectionHTML(current) {
       )}
 
       ${timing
-        ? `<div class="wl-note cw-timing">${escapeHTML(timing)}</div>`
+        ? war.state === 'warEnded'
+          ? `<div class="wl-note cw-timing">${escapeHTML(timing)}</div>`
+          : `<div id="currentWarTiming" class="wl-note cw-timing" data-war-target="${Number.isFinite(timingTargetMs) ? timingTargetMs : ''}" data-war-label="${escapeHTML(timingLabel)}" data-war-date="${escapeHTML(timingDate)}">${escapeHTML(timing)}</div>`
         : ''}
 
       <div class="war">
