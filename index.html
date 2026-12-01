@@ -9454,12 +9454,19 @@ function startCurrentWarClock() {
 
   const update = function() {
     const node = document.getElementById('currentWarTiming');
-    if (!node) return;
+    if (!node) {
+      if (currentWarClockInterval !== null) {
+        clearInterval(currentWarClockInterval);
+        currentWarClockInterval = null;
+      }
+      return;
+    }
 
-    const target = Number(node.dataset.warTarget);
+    const rawTarget = node.dataset.warTarget;
+    const target = Number(rawTarget);
     const label = node.dataset.warLabel || '';
     const date = node.dataset.warDate || '';
-    if (!Number.isFinite(target)) return;
+    if (!rawTarget || !Number.isFinite(target)) return;
 
     node.textContent = label + ' ' + formatRemaining(target - Date.now()) +
       (date ? ' · ' + date : '');
@@ -9467,7 +9474,8 @@ function startCurrentWarClock() {
 
   update();
   const node = document.getElementById('currentWarTiming');
-  if (node && Number.isFinite(Number(node.dataset.warTarget))) {
+  if (node && node.dataset.warTarget &&
+      Number.isFinite(Number(node.dataset.warTarget))) {
     currentWarClockInterval = setInterval(update, 1000);
   }
 
