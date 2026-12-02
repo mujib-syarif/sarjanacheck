@@ -2263,8 +2263,8 @@ input::placeholder,textarea::placeholder{color:#6c7583!important;opacity:1}
 .clan-th-table th:not(:first-child),.clan-th-table td:not(:first-child){width:47px;min-width:47px}
 .table-wrap{overflow-x:auto!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;touch-action:pan-x pan-y}
 .table-scroll-hint{display:block!important;color:#596779!important;margin:0 0 8px!important;padding:7px 10px;border-radius:9px;background:#e9eff6}
-.clan-th-table th:first-child{position:sticky;left:0;z-index:2;text-align:left}
-.clan-th-table td:first-child{position:sticky;left:0;z-index:1;background:#f3f6fa!important;text-align:left}
+.clan-th-table th:first-child,.clan-th-table td:first-child{text-align:left}
+.clan-th-table td:first-child{background:#f3f6fa!important}
 .clan-th-table .selected td:first-child{background:#e7f0fb!important}
 .account-age-card{align-items:center}.account-age-result{display:block;margin-top:5px;font-size:12px;font-weight:850;color:#244e78}.account-age-status{display:block;margin-top:3px;color:#606b7a;font-size:10px;line-height:1.4}
 .account-age-link:disabled{opacity:.58;cursor:wait}.account-age-link{color:#fff!important;-webkit-text-fill-color:#fff!important}.account-age-result[hidden],.account-age-status[hidden]{display:none!important}
@@ -3318,16 +3318,11 @@ document.addEventListener('click', async function(event) {
   status.hidden = false;
   status.textContent = 'Mengambil estimasi usia akun…';
   try {
-    const endpoint = 'https://clashma.com/tracker/age?tag=' + encodeURIComponent(tag);
-    const response = await fetch(endpoint, {method:'GET',mode:'cors',credentials:'omit',cache:'no-store'});
-    if (!response.ok) throw new Error('Sumber estimasi merespons HTTP ' + response.status);
-    const sourceText = await response.text();
-    const doc = new DOMParser().parseFromString(sourceText,'text/html');
-    const bodyText = String(doc.body && doc.body.textContent || '').replace(/\s+/g,' ').trim();
-    const match = bodyText.match(/(?:account|created|creation|joined|made|registered|dibuat|pembuatan)[^0-9]{0,55}((?:19|20)\d{2})/i)
-      || bodyText.match(/((?:19|20)\d{2})[^.]{0,45}(?:account|created|creation|joined|made|registered|dibuat|pembuatan)/i);
-    if (!match) throw new Error('Tahun estimasi tidak terbaca dari sumber.');
-    result.textContent = 'Perkiraan dibuat: ' + match[1];
+    const endpoint = 'https://sarjana-checker-api.mujib-syarif.workers.dev/account-age?tag=' + encodeURIComponent(tag);
+    const response = await fetch(endpoint,{method:'GET',cache:'no-store'});
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || 'Estimasi usia akun tidak tersedia.');
+    result.textContent = data.year ? 'Perkiraan dibuat: ' + data.year : data.estimate;
     result.hidden = false;
     status.textContent = 'Sumber: Clashma · estimasi komunitas, bukan catatan resmi Supercell.';
     button.textContent = 'Periksa lagi';
