@@ -3473,6 +3473,42 @@ export default {
       }
 
       /* ===================================================
+         ACCOUNT AGE ESTIMATE
+      =================================================== */
+
+      if (pathname === "/account-age") {
+        const tag = String(url.searchParams.get("tag") || "").replace(/[^A-Z0-9]/gi, "");
+        if (!tag || !/^[0289PYLQGRJCUV]+$/i.test(tag)) {
+          return errorResponse(request, "Player tag tidak valid.", 400, "invalidTag");
+        }
+        try {
+          const upstream = await fetch("https://clashma.com/tracker/age?tag=" + encodeURIComponent(tag), {
+            headers: { "Accept": "text/html,application/xhtml+xml" },
+            cf: { cacheTtl: 3600, cacheEverything: true }
+          });
+          if (!upstream.ok) {
+            return errorResponse(request, "Sumber estimasi usia akun tidak tersedia (HTTP " + upstream.status + ").", 502, "ageSourceUnavailable");
+          }
+          const page = await upstream.text();
+          const textContent = page
+            .replace(/<script[\s\S]*?<\/script>/gi, " ")
+            .replace(/<style[\s\S]*?<\/style>/gi, " ")
+            .replace(/<[^>]+>/g, " ")
+            .replace(/&nbsp;|&#160;/gi, " ")
+            .replace(/&amp;/gi, "&")
+            .replace(/\s+/g, " ");
+          const match = textContent.match(/(?:account|created|creation|joined|made|registered|dibuat|pembuatan)[^0-9]{0,80}((?:19|20)\d{2})/i)
+            || textContent.match(/((?:19|20)\d{2})[^.]{0,60}(?:account|created|creation|joined|made|registered|dibuat|pembuatan)/i)
+            || page.match(/(?:createdYear|created_year|creationYear|accountYear|year)[^0-9]{0,20}((?:19|20)\d{2})/i);
+          if (!match) return errorResponse(request, "Tahun estimasi tidak ditemukan pada data sumber.", 502, "ageEstimateNotFound");
+          return json({ ok: true, tag, year: match[1], estimate: "Perkiraan dibuat: " + match[1], source: "Clashma" }, request, 200, { "Cache-Control": "public, max-age=3600" });
+        } catch (error) {
+          console.error("Account age lookup failed", error && error.message ? String(error.message).slice(0, 200) : "");
+          return errorResponse(request, "Gagal mengambil estimasi usia akun. Coba lagi nanti.", 502, "ageLookupFailed");
+        }
+      }
+
+      /* ===================================================
          UNKNOWN ROUTE
       =================================================== */
 
