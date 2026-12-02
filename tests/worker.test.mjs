@@ -60,3 +60,13 @@ test("season.json contains valid season metadata and events", () => {
     assert.ok(Date.parse(event.start) <= Date.parse(event.end));
   }
 });
+
+test("account age endpoint returns an inline year estimate", async () => {
+  globalThis.fetch = async () => new Response("<html><body>Account created in 2014</body></html>", { status: 200 });
+  const res = await worker.fetch(req("/account-age?tag=9UG9LJV8Y"), {});
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.ok, true);
+  assert.equal(data.year, "2014");
+  assert.equal(data.source, "Clashma");
+});
