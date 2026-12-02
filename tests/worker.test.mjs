@@ -49,9 +49,14 @@ test("older pages are still fetched when the newer direction uses its own budget
   assert.ok(calls.length <= 12);
 });
 
-test("season.json points at files that exist", () => {
+test("season.json contains valid season metadata and events", () => {
   const season = JSON.parse(fs.readFileSync(new URL("../season.json", import.meta.url), "utf8"));
-  for (const file of [...Object.values(season.heroes), season.background]) {
-    assert.ok(fs.existsSync(new URL("../" + file, import.meta.url)), file);
+  assert.match(season.id, /^\d{4}-\d{2}$/);
+  assert.ok(season.name && typeof season.name === "string");
+  assert.ok(/^#[0-9a-f]{6}$/i.test(season.theme.accent));
+  assert.ok(Array.isArray(season.events));
+  for (const event of season.events) {
+    assert.ok(event.name && event.start && event.end);
+    assert.ok(Date.parse(event.start) <= Date.parse(event.end));
   }
 });
