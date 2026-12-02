@@ -2257,11 +2257,12 @@ input::placeholder,textarea::placeholder{color:#6c7583!important;opacity:1}
 .clan-header .clan-meta strong,.member-trophies strong,.member-row .trophies strong,.member-meta strong{color:#202733!important;-webkit-text-fill-color:#202733!important}
 .hero-level,.equipment-level{color:#28313d!important}
 #downloadPlayerShareCardBtn,#clanShareCardBtn,#copyPlayerSummaryBtn{display:none!important}
-.clan-th-table{min-width:1120px!important;width:1120px!important;table-layout:fixed}
+.clan-th-table{min-width:1056px!important;width:100%!important;table-layout:fixed}
 .clan-th-table th:first-child,.clan-th-table td:first-child{width:210px!important;min-width:210px!important}
 .clan-th-table th:not(:first-child),.clan-th-table td:not(:first-child){width:47px;min-width:47px}
 .table-wrap{overflow-x:auto!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;touch-action:pan-x pan-y}
 .table-scroll-hint{display:block!important;color:#596779!important;margin:0 0 8px!important;padding:7px 10px;border-radius:9px;background:#e9eff6}
+@media(min-width:1181px){.table-scroll-hint{display:none!important}}
 .clan-th-table th:first-child,.clan-th-table td:first-child{text-align:left}
 .clan-th-table td:first-child{background:#f3f6fa!important}
 .clan-th-table .selected td:first-child{background:#e7f0fb!important}
@@ -2269,7 +2270,7 @@ input::placeholder,textarea::placeholder{color:#6c7583!important;opacity:1}
 .account-age-link:disabled{opacity:.58;cursor:wait}.account-age-link{color:#fff!important;-webkit-text-fill-color:#fff!important}.account-age-result[hidden],.account-age-status[hidden]{display:none!important}
 .footer{display:grid;gap:8px;justify-items:center;color:#566273;padding-bottom:14px}.footer-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 16px}.footer-links a{color:#245b91!important;-webkit-text-fill-color:#245b91!important}
 .app-download-card{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(100%,460px);margin-top:7px;padding:14px 15px;border:1px solid #c8d6e5;border-radius:18px;background:linear-gradient(120deg,#f7fbff,#e8f1fb 68%,#fff8e8);box-shadow:0 8px 22px rgba(28,56,91,.10),inset 0 1px 0 #fff}
-.app-download-copy{min-width:0;text-align:left}.app-download-copy strong{display:block;color:#233047;font-size:13px}.app-download-copy span{display:block;margin-top:3px;color:#5e6b7d;font-size:10px;line-height:1.4}
+.app-download-copy{min-width:0;text-align:left}.app-download-copy strong{display:block;color:#233047;font-size:13px}.app-download-copy span[hidden]{display:none}.app-download-copy span{display:block;margin-top:3px;color:#5e6b7d;font-size:10px;line-height:1.4}
 .app-download-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 14px;border-radius:999px;background:#243044;color:#fff!important;-webkit-text-fill-color:#fff!important;text-decoration:none;font-size:11px;font-weight:850;box-shadow:0 5px 12px rgba(29,47,70,.15)}
 .app-download-btn:hover{transform:translateY(-1px);background:#172337}
 @media(max-width:380px){.app-download-card{align-items:flex-start;flex-direction:column}.app-download-btn{width:100%}}
@@ -2504,6 +2505,7 @@ input::placeholder,textarea::placeholder{color:#6c7583!important;opacity:1}
       <div class="app-download-copy">
         <strong>Sarjana Checker untuk Android</strong>
         <span>Pasang APK versi terbaru langsung dari sini. Build otomatis setiap rilis aplikasi.</span>
+        <span id="appReleaseInfo" hidden></span>
       </div>
       <a class="app-download-btn" href="https://github.com/mujib-syarif/sarjanacheck/releases/latest/download/SarjanaCheck-latest.apk" target="_blank" rel="noopener noreferrer">Unduh APK</a>
     </div>
@@ -3309,6 +3311,22 @@ function playerLinkHTML(name, tag, extraClass) {
 
 }
 
+/* Footer APK: tampilkan versi rilis terbaru hanya jika benar-benar ada asset APK. */
+(function(){
+  const el = document.getElementById('appReleaseInfo');
+  if (!el || !window.fetch) return;
+  fetch('https://api.github.com/repos/mujib-syarif/sarjanacheck/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(rel){
+      if (!rel || !Array.isArray(rel.assets)) return;
+      const apk = rel.assets.find(function(a){ return /\.apk$/i.test(a.name); });
+      if (!apk) return;
+      const date = rel.published_at ? new Date(rel.published_at).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}) : '';
+      el.textContent = 'Versi ' + String(rel.tag_name || '').replace(/^app-v/,'') + (date ? ' · ' + date : '') + ' · ' + (apk.size/1048576).toFixed(1) + ' MB';
+      el.hidden = false;
+    }).catch(function(){});
+})();
+
 /* Inline account-age lookup: show an estimate in the player card. */
 document.addEventListener('click', async function(event) {
   const button = event.target && event.target.closest ? event.target.closest('[data-account-age-check]') : null;
@@ -3334,7 +3352,7 @@ document.addEventListener('click', async function(event) {
     status.textContent = 'Sumber: Clashma · estimasi komunitas, bukan catatan resmi Supercell.';
     button.textContent = 'Periksa lagi';
   } catch (error) {
-    status.textContent = (error && error.message ? error.message : 'Pemeriksaan gagal.') + ' Browser mungkin memblokir akses lintas situs.';
+    status.textContent = (error && error.message ? error.message : 'Pemeriksaan gagal.') + ' Tidak ada hasil yang ditampilkan; coba lagi nanti.';
     button.textContent = 'Coba lagi';
   } finally {
     button.disabled = false;
