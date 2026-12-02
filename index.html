@@ -3318,7 +3318,7 @@ document.addEventListener('click', async function(event) {
   status.hidden = false;
   status.textContent = 'Mengambil estimasi usia akun…';
   try {
-    const endpoint = 'https://sarjana-checker-api.mujib-syarif.workers.dev/account-age?tag=' + encodeURIComponent(tag);
+    const endpoint = 'https://sarjana-checker-api.mujib.workers.dev/account-age?tag=' + encodeURIComponent(tag);
     const response = await fetch(endpoint,{method:'GET',cache:'no-store'});
     const data = await response.json();
     if (!response.ok || !data.ok) throw new Error(data.error || 'Estimasi usia akun tidak tersedia.');
