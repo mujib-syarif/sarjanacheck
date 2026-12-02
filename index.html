@@ -1951,9 +1951,8 @@
         font-size:20px;
       }
 
-      /* Komposisi TH di HP portrait: tidak dipaksa muat satu layar.
-         Kolom dibiarkan selebar isinya, tabel digeser kanan-kiri,
-         dan kolom Clan tetap menempel di kiri saat digeser. */
+      /* Komposisi TH di HP portrait: satu tabel utuh digeser horizontal.
+         Kolom nama klan ikut bergerak bersama seluruh kolom Town Hall. */
       .table-wrap {
         -webkit-overflow-scrolling:touch;
         overscroll-behavior-x:contain;
@@ -1982,20 +1981,20 @@
       .clan-th-table th:first-child {
         width:190px;
         min-width:190px;
-        position:sticky;
-        left:0;
-        z-index:2;
-        box-shadow:2px 0 4px rgba(16,35,63,.12);
+        position:static;
+        left:auto;
+        z-index:auto;
+        box-shadow:none;
       }
 
       .clan-th-table td:first-child {
         width:190px;
         min-width:190px;
-        position:sticky;
-        left:0;
-        z-index:1;
+        position:static;
+        left:auto;
+        z-index:auto;
         background:#fff;
-        box-shadow:2px 0 4px rgba(16,35,63,.08);
+        box-shadow:none;
       }
 
       .clan-th-table tbody tr:nth-child(even) td:first-child {
@@ -2274,7 +2273,15 @@ input::placeholder,textarea::placeholder{color:#6c7583!important;opacity:1}
 .app-download-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 14px;border-radius:999px;background:#243044;color:#fff!important;-webkit-text-fill-color:#fff!important;text-decoration:none;font-size:11px;font-weight:850;box-shadow:0 5px 12px rgba(29,47,70,.15)}
 .app-download-btn:hover{transform:translateY(-1px);background:#172337}
 @media(max-width:380px){.app-download-card{align-items:flex-start;flex-direction:column}.app-download-btn{width:100%}}
-.player-clan-link .player-clan-copy span{color:#606b7a!important;-webkit-text-fill-color:#606b7a!important}
+.player-clan-link .player-clan-copy span{color:#465366!important;-webkit-text-fill-color:#465366!important}
+
+/* Kontras teks sekunder: tetap lembut, tetapi terbaca jelas di kartu terang. */
+:root{--muted:#465366}
+.brand-sub,.muted,.hint,.clan-tag,.roster-name small,.section-note,.meta-label,.member-sub,.clan-header .muted,.account-age-desc,.account-age-status,.footer,.table-scroll-hint,.info-desc,.war-score,.clan-export-panel-head span,.clan-export-chart-head span,.clan-export-columns-head span,.clan-export-empty,.clan-export-note,.clan-export-filters label{
+  color:#465366!important;
+  -webkit-text-fill-color:#465366!important;
+  opacity:1;
+}
 </style>
 
   <meta name="google-site-verification" content="Gp8DVuMYbp-vC1da-IQYk-xv1tf-mH-btZ_vGcsroGk" />
