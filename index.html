@@ -2218,335 +2218,63 @@
 }
 
 
-/* MonoRec-inspired UI refresh - visual-only overrides */
-:root {
-  --bg:#070708;
-  --card:rgba(34,34,36,.76);
-  --card2:rgba(255,255,255,.055);
-  --text:#f5f5f7;
-  --muted:#a5a5aa;
-  --line:rgba(255,255,255,.14);
-  --accent:#ededf0;
-  --accent2:#d0d0d4;
-  --accent3:#a9a9af;
-  --accent-dark:#ffffff;
-  --gold:#d6d6d9;
-  --gold2:#eeeeef;
-  --green:#dedee1;
-  --red:#c7c7cb;
-  --epic:#c9c9ce;
-  --common:#e5e5e7;
-}
-html { color-scheme:dark; }
-body {
-  color:var(--text);
-  background:
-    radial-gradient(ellipse at 85% -5%,rgba(255,255,255,.10),transparent 38%),
-    radial-gradient(ellipse at 0% 35%,rgba(255,255,255,.045),transparent 34%),
-    #070708;
-}
-.header,.search-panel,.section,.clan-header,.round {
-  background:linear-gradient(145deg,rgba(61,61,64,.50),rgba(24,24,26,.80));
-  border:1px solid rgba(255,255,255,.14);
-  border-radius:24px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 32px rgba(0,0,0,.18);
-  backdrop-filter:blur(24px);
-  -webkit-backdrop-filter:blur(24px);
-}
-.header { padding:14px 16px; }
-.header::before { background:linear-gradient(90deg,transparent,#d8d8dc,transparent); opacity:.45; }
-.header::after { background:radial-gradient(circle,rgba(255,255,255,.10),transparent 68%); }
-.brand-title {
-  background:none;
-  -webkit-text-fill-color:#f5f5f7;
-  color:#f5f5f7;
-  letter-spacing:-.5px;
-}
-.brand-sub { color:#a5a5aa; }
-.search-panel { padding:14px; }
-.switch { gap:8px; }
-.switch button,.search-btn,.sort-select {
-  border-radius:999px;
-  background:rgba(255,255,255,.055);
-  border:1px solid rgba(255,255,255,.14);
-  color:#ededf0;
-  min-height:44px;
-  padding:10px 16px;
-  font-weight:650;
-  transition:background .18s ease,border-color .18s ease;
-}
-.switch button:hover { transform:none; border-color:rgba(255,255,255,.34); }
-.switch button.active,.search-btn {
-  background:linear-gradient(145deg,#f5f5f6,#d7d7da);
-  border-color:rgba(255,255,255,.45);
-  color:#101012;
-}
-input,select,textarea {
-  background:rgba(255,255,255,.055)!important;
-  color:#f5f5f7!important;
-  border-color:rgba(255,255,255,.16)!important;
-  border-radius:15px!important;
-}
-input::placeholder,textarea::placeholder { color:#96969c; }
-.section-title { color:#f5f5f7; }
-.section-value,.muted,.hint,.brand-sub { color:#a5a5aa; }
-button,.search-btn,.sort-select { border-radius:999px; }
-.search-btn { white-space:normal; line-height:1.25; }
-.player-card,.hero-card,.member-card,.metric-card,.progress-summary,.equipment-card,
-.war-card,.round-card,.summary-card,.share-card,.stat-card {
-  border-radius:20px;
-}
-img.logo { border-radius:16px; }
-a { color:#f0f0f2; }
-table th,table td { border-color:rgba(255,255,255,.10); }
-tr:hover { background:rgba(255,255,255,.035); }
-* { scrollbar-color:#55555a #141416; }
-button:focus-visible,input:focus-visible,select:focus-visible {
-  outline:2px solid #f0f0f2;
-  outline-offset:3px;
-}
-@media (max-width:700px) {
-  .app { padding:12px 10px 24px; }
-  .header { border-radius:22px; gap:10px; }
-  .brand-title { font-size:19px; }
-  .switch { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .switch button { min-width:0; padding:10px 12px; font-size:12px; }
-  .search-panel,.section,.clan-header,.round { border-radius:20px; }
-  .search-btn { padding:11px 16px; }
-}
-
-
-
-/* Contrast hotfix: readable mobile cards and remove PNG share-card actions */
-.header,.search-panel,.section,.clan-header,.round {
-  background:rgba(250,250,252,.97)!important;
-  color:#202126!important;
-  border-color:#d9dce3!important;
-  box-shadow:0 8px 24px rgba(10,16,28,.10)!important;
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-}
-.header *, .search-panel *, .section *, .clan-header *, .round * {
-  text-shadow:none;
-}
-.brand-title,.section-title,.clan-name,.clan-header .clan-name,
-.section-head,.meta,.meta strong,.player-name,.member-name,
-.roster-name,.roster-no,.member-th,.clan-tag,
-.search-panel label,.search-panel .hint,.search-panel .example,
-.clan-header p,.clan-header .description {
-  color:#252832!important;
-  -webkit-text-fill-color:#252832;
-}
-.brand-sub,.muted,.hint,.clan-tag,.roster-name small,
-.section-note,.meta-label,.member-sub,.clan-header .muted {
-  color:#626875!important;
-  -webkit-text-fill-color:#626875;
-}
-.switch button:not(.active) {
-  background:#f0f1f4!important;
-  color:#353943!important;
-  border-color:#d8dbe2!important;
-}
-.switch button.active,.search-btn {
-  background:#24262d!important;
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-  border-color:#24262d!important;
-}
-input,select,textarea {
-  background:#fff!important;
-  color:#202126!important;
-  border:1px solid #cbd0da!important;
-}
-input::placeholder,textarea::placeholder { color:#737986!important; opacity:1; }
-.roster-row,.member-row,.member-card,.cw-row,.war,.th-row,
-.clan-meta .meta,.stat-card,.metric-card {
-  background:#f6f8fb!important;
-  color:#272b34!important;
-  border-color:#dce2eb!important;
-}
-.roster-row *, .member-row *, .member-card *, .cw-row *, .war *,
-.th-row *, .stat-card *, .metric-card * {
-  color:#343a46!important;
-  -webkit-text-fill-color:currentColor;
-}
-.roster-row .roster-no,.member-th,.th-label,.th-count {
-  color:#a92743!important;
-  -webkit-text-fill-color:#a92743;
-}
-#downloadPlayerShareCardBtn,#clanShareCardBtn {
-  display:none!important;
-}
-
-
-/* Readability pass 2: equipment, heroes, clan roster and metadata */
-.hero-card,.equipment-card,.progress-card,.progress-summary,
-.clan-meta .meta,.summary .meta,.member-card,.member-row,
-.roster-row,.cw-row,.th-row {
-  background:#f1f3f7!important;
-  border-color:#cbd1dc!important;
-  color:#20232b!important;
-}
-.hero-info .item-name,.equipment-info .item-name,
-.equipment-card .item-name,.hero-card .item-name,
-.hero-level,.equipment-level,.progress-card-head,
-.progress-card-value,.progress-card-detail {
-  color:#292d36!important;
-  -webkit-text-fill-color:#292d36!important;
-  font-weight:700!important;
-}
-.hero-group-title { background:#e4e8ef!important;color:#252a34!important; }
-.hero-group-title span { color:#555d6a!important; }
-.clan-header .description,.clan-header p,.clan-description,
-.clan-header .clan-description,.clan-header .clan-meta,
-.clan-header .clan-meta .meta,
-.member-trophies,.member-row .trophies,.member-meta,
-.member-row .member-sub,.member-card .member-sub {
-  color:#444a56!important;
-  -webkit-text-fill-color:#444a56!important;
-}
-.clan-header .clan-meta strong,.member-trophies strong,
-.member-row .trophies strong,.member-meta strong {
-  color:#20242c!important;
-  -webkit-text-fill-color:#20242c!important;
-}
-.hero-level,.equipment-level { color:#282d36!important; }
-#copyPlayerSummaryBtn,#downloadPlayerShareCardBtn,#clanShareCardBtn {
-  display:none!important;
-}
-
-/* Current war: separate attack slots for fast mobile scanning */
-.current-war-section .cw-row-detailed {
-  align-items:start;
-  grid-template-columns:24px minmax(0,1fr);
-  gap:8px;
-  padding:10px;
-  background:#f5f7fa;
-  border:1px solid #d2d8e2;
-  border-radius:14px;
-}
-.current-war-section .cw-row-detailed .cw-main { min-width:0; }
-.cw-attack-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:7px;
-  margin-top:9px;
-}
-.cw-attack-row {
-  min-width:0;
-  padding:9px;
-  border:1px solid #d8dee8;
-  border-radius:11px;
-  background:#fff;
-}
-.cw-attack-label,.cw-defense-label {
-  margin-bottom:5px;
-  color:#606977;
-  font-size:10px;
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:.035em;
-}
-.cw-attack-result {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:baseline;
-  gap:5px;
-  color:#252a34;
-  font-size:12px;
-}
-.cw-attack-result strong { font-size:15px;color:#252a34; }
-.cw-attack-result span { font-weight:750;color:#343b47; }
-.cw-attack-track {
-  width:100%;
-  height:5px;
-  margin-top:7px;
-  overflow:hidden;
-  border-radius:99px;
-  background:#e2e6ed;
-}
-.cw-attack-track span {
-  display:block;height:100%;border-radius:inherit;background:#687b9c;
-}
-.cw-attack-empty {
-  color:#747b87;
-  font-size:11px;
-  font-weight:650;
-  line-height:1.4;
-}
-.cw-defense {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
-  gap:3px 8px;
-  align-items:center;
-  margin-top:7px;
-  padding:8px 9px;
-  border-radius:10px;
-  background:#e8ecf2;
-  color:#303641;
-  font-size:11px;
-}
-.cw-defense-label { grid-column:1/-1;margin:0; }
-.cw-defense strong { margin-right:6px;color:#252a34; }
-.cw-defense span { color:#3f4754;font-weight:700; }
-.cw-defense small { color:#5d6572;font-size:10px;text-align:right; }
-@media(max-width:420px) {
-  .cw-attack-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:5px; }
-  .cw-attack-row { padding:7px; }
-  .cw-attack-result { gap:4px;font-size:11px; }
-  .cw-attack-result strong { font-size:14px; }
-  .cw-defense { grid-template-columns:1fr; }
-  .cw-defense small { text-align:left; }
-}
-
-
-/* Compact current-war row: attacks left, player centered, defense right */
-.cw-row-detailed {
-  display:grid!important;
-  grid-template-columns:minmax(76px,.85fr) minmax(100px,1.2fr) minmax(88px,.95fr)!important;
-  align-items:center!important;
-  gap:8px!important;
-  padding:10px 8px!important;
-  background:#f5f7fa!important;
-  border:1px solid #d1d7e1!important;
-  border-radius:13px!important;
-}
-.cw-attacks-left { display:flex;flex-direction:column;gap:5px;min-width:0; }
-.cw-mini-attack {
-  display:grid;grid-template-columns:17px 1fr;gap:1px 4px;align-items:center;
-  min-width:0;padding:5px 6px;border:1px solid #dce1e9;border-radius:8px;background:#fff;
-}
-.cw-mini-label {
-  grid-row:span 2;display:flex;align-items:center;justify-content:center;
-  width:17px;height:17px;border-radius:5px;background:#e7ebf2;color:#303744;font-size:10px;font-weight:900;
-}
-.cw-mini-stars { color:#292f3a;font-size:12px;font-weight:900;line-height:1.1; }
-.cw-mini-percent { color:#596170;font-size:10px;font-weight:700;line-height:1.1; }
-.cw-mini-empty { color:#777f8b;font-size:10px;font-weight:650; }
-.cw-player-center { min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px; }
-.cw-player-center .cw-name { width:100%;justify-content:center;line-height:1.2;overflow-wrap:anywhere;font-size:12px;font-weight:850; }
-.cw-player-center .war-player-link { white-space:normal;text-align:center;overflow-wrap:anywhere; }
-.cw-player-th { color:#4b5361;font-size:11px;font-weight:800; }
-.cw-player-position { color:#7a8290;font-size:9px;font-weight:650; }
-.cw-defense-right { min-width:0; }
-.cw-defense-compact {
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  min-height:65px;padding:7px 5px;text-align:center;background:#e8ecf2;border-radius:9px;color:#313844;
-}
-.cw-defense-title { color:#646d7a;font-size:9px;font-weight:850;text-transform:uppercase;letter-spacing:.025em; }
-.cw-defense-compact strong { color:#252b35;font-size:16px;line-height:1.1; }
-.cw-defense-compact span { color:#3e4653;font-size:11px;font-weight:800; }
-.cw-defense-compact small { color:#606978;font-size:9px;line-height:1.2; }
-@media(max-width:380px) {
-  .cw-row-detailed { grid-template-columns:minmax(66px,.8fr) minmax(90px,1.1fr) minmax(76px,.9fr)!important;gap:5px!important;padding:8px 5px!important; }
-  .cw-mini-attack { padding:4px 3px;grid-template-columns:15px 1fr;gap:1px 3px; }
-  .cw-mini-label { width:15px;height:15px;font-size:9px; }
-  .cw-mini-stars { font-size:11px; }
-  .cw-mini-percent { font-size:9px; }
-  .cw-player-center .cw-name { font-size:11px; }
-  .cw-defense-compact strong { font-size:14px; }
-}
-
+/* Refined visual system */
+/* Accessible light MonoRec-inspired visual refresh */
+:root{--bg:#edf2f8;--card:#fbfcff;--card2:#edf2f8;--text:#222936;--muted:#5d6878;--line:#cbd3df;--accent:#243044;--accent2:#245b91;--accent3:#5a9fc8;--accent-dark:#182337;--gold:#bf984b;--gold2:#e3c77f;--green:#087a50;--red:#b4233e;--epic:#7841a5;--common:#176dad}
+html{color-scheme:light}
+body{color:var(--text);background:radial-gradient(ellipse at 90% 0%,rgba(82,139,190,.13),transparent 34rem),radial-gradient(ellipse at 0% 32%,rgba(205,174,104,.10),transparent 30rem),linear-gradient(180deg,#edf2f8 0,#f7f9fc 42rem)}
+.header,.search-panel,.section,.clan-header,.round{background:rgba(250,251,253,.97)!important;border:1px solid #d4dae4!important;border-radius:22px; color:#222936!important;box-shadow:0 9px 26px rgba(24,42,67,.08),inset 0 1px 0 rgba(255,255,255,.9)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.header{padding:14px 16px}.header::before{background:linear-gradient(90deg,transparent,#c9a65a,#315c88,#c9a65a,transparent);opacity:.7}
+.brand-title{background:linear-gradient(100deg,#1d3554,#245b91 64%,#98743a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.brand-sub{color:#657184}
+.search-panel{padding:14px}.switch{gap:8px}
+.switch button,.search-btn,.sort-select{border-radius:999px;background:#edf1f6;border:1px solid #d2d9e4;color:#303949;min-height:44px;padding:10px 16px;font-weight:750;transition:background .18s,border-color .18s,transform .18s}
+.switch button:hover{transform:translateY(-1px);border-color:#9eacc1}
+.switch button.active,.search-btn{background:linear-gradient(145deg,#283448,#192537);border-color:#192537;color:#fff;-webkit-text-fill-color:#fff}
+input,select,textarea{background:#fff!important;color:#202633!important;border:1px solid #cbd2dc!important;border-radius:14px!important}
+input::placeholder,textarea::placeholder{color:#6f7886!important;opacity:1}
+.section-title,.section-head,.clan-name,.player-name{color:#252c38}
+.section-value,.muted,.hint,.brand-sub{color:#5f6a7b}
+button,.search-btn,.sort-select{border-radius:999px}.search-btn{white-space:nowrap;line-height:1.25}
+.player-card,.hero-card,.member-card,.metric-card,.progress-summary,.equipment-card,.war-card,.round-card,.summary-card,.share-card,.stat-card{border-radius:17px}
+img.logo{border-radius:16px}a{color:#245b91}*{scrollbar-color:#aab6c7 #e9edf3}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2c6da3;outline-offset:3px}
+@media(max-width:700px){.app{padding:12px 10px 24px}.header{border-radius:22px;gap:10px}.brand-title{font-size:19px}.switch{grid-template-columns:repeat(2,minmax(0,1fr))}.switch button{min-width:0;padding:10px 12px;font-size:12px}.search-panel,.section,.clan-header,.round{border-radius:20px}.search-btn{padding:11px 16px}}
+.header *,.search-panel *,.section *,.clan-header *,.round *{text-shadow:none}
+.brand-sub,.muted,.hint,.clan-tag,.roster-name small,.section-note,.meta-label,.member-sub,.clan-header .muted,.account-age-desc{color:#606b7a!important;-webkit-text-fill-color:#606b7a!important}
+.brand-title{-webkit-text-fill-color:transparent!important}
+.brand-title,.section-title,.clan-name,.clan-header .clan-name,.section-head,.meta,.meta strong,.player-name,.member-name,.roster-name,.roster-no,.member-th,.search-panel label,.search-panel .hint,.search-panel .example,.clan-header p,.clan-header .description,.account-age-title{color:#252c38}
+.switch button:not(.active){background:#edf0f5!important;color:#303846!important;border-color:#d2d8e2!important}
+.switch button.active,.search-btn{background:#252b37!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#252b37!important}
+input,select,textarea{background:#fff!important;color:#202633!important;border:1px solid #cbd2dc!important}
+input::placeholder,textarea::placeholder{color:#6c7583!important;opacity:1}
+.roster-row,.member-row,.member-card,.cw-row,.war,.th-row,.clan-meta .meta,.stat-card,.metric-card,.clan-export-panel{background:#f4f6fa!important;color:#292f3a!important;border-color:#d5dce6!important}
+.roster-row *,.member-row *,.member-card *,.cw-row *,.war *,.th-row *,.stat-card *,.metric-card *,.clan-export-panel *{-webkit-text-fill-color:currentColor}
+.roster-row .roster-no,.member-th,.th-label,.th-count{color:#9b3548!important;-webkit-text-fill-color:#9b3548!important}
+.hero-card,.equipment-card,.progress-card,.progress-summary,.clan-meta .meta,.summary .meta,.member-card,.member-row,.roster-row,.cw-row,.th-row{background:#f1f4f8!important;border-color:#cbd3df!important;color:#252c38!important}
+.hero-info .item-name,.equipment-info .item-name,.equipment-card .item-name,.hero-card .item-name,.hero-level,.equipment-level,.progress-card-head,.progress-card-value,.progress-card-detail{color:#29313e!important;-webkit-text-fill-color:#29313e!important;font-weight:700!important}
+.hero-group-title{background:#e5eaf1!important;color:#273140!important}.hero-group-title span{color:#586475!important}
+.clan-header .description,.clan-header p,.clan-description,.clan-header .clan-description,.clan-header .clan-meta,.clan-header .clan-meta .meta,.member-trophies,.member-row .trophies,.member-meta,.member-row .member-sub,.member-card .member-sub{color:#424b59!important;-webkit-text-fill-color:#424b59!important}
+.clan-header .clan-meta strong,.member-trophies strong,.member-row .trophies strong,.member-meta strong{color:#202733!important;-webkit-text-fill-color:#202733!important}
+.hero-level,.equipment-level{color:#28313d!important}
+#downloadPlayerShareCardBtn,#clanShareCardBtn,#copyPlayerSummaryBtn{display:none!important}
+.clan-th-table{min-width:1120px!important;width:1120px!important;table-layout:fixed}
+.clan-th-table th:first-child,.clan-th-table td:first-child{width:210px!important;min-width:210px!important}
+.clan-th-table th:not(:first-child),.clan-th-table td:not(:first-child){width:47px;min-width:47px}
+.table-wrap{overflow-x:auto!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;touch-action:pan-x pan-y}
+.table-scroll-hint{display:block!important;color:#596779!important;margin:0 0 8px!important;padding:7px 10px;border-radius:9px;background:#e9eff6}
+.clan-th-table th:first-child{position:sticky;left:0;z-index:2;text-align:left}
+.clan-th-table td:first-child{position:sticky;left:0;z-index:1;background:#f3f6fa!important;text-align:left}
+.clan-th-table .selected td:first-child{background:#e7f0fb!important}
+.account-age-card{align-items:center}.account-age-result{display:block;margin-top:5px;font-size:12px;font-weight:850;color:#244e78}.account-age-status{display:block;margin-top:3px;color:#606b7a;font-size:10px;line-height:1.4}
+.account-age-link:disabled{opacity:.58;cursor:wait}.account-age-link{color:#fff!important;-webkit-text-fill-color:#fff!important}.account-age-result[hidden],.account-age-status[hidden]{display:none!important}
+.footer{display:grid;gap:8px;justify-items:center;color:#566273;padding-bottom:14px}.footer-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 16px}.footer-links a{color:#245b91!important;-webkit-text-fill-color:#245b91!important}
+.app-download-card{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(100%,460px);margin-top:7px;padding:14px 15px;border:1px solid #c8d6e5;border-radius:18px;background:linear-gradient(120deg,#f7fbff,#e8f1fb 68%,#fff8e8);box-shadow:0 8px 22px rgba(28,56,91,.10),inset 0 1px 0 #fff}
+.app-download-copy{min-width:0;text-align:left}.app-download-copy strong{display:block;color:#233047;font-size:13px}.app-download-copy span{display:block;margin-top:3px;color:#5e6b7d;font-size:10px;line-height:1.4}
+.app-download-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 14px;border-radius:999px;background:#243044;color:#fff!important;-webkit-text-fill-color:#fff!important;text-decoration:none;font-size:11px;font-weight:850;box-shadow:0 5px 12px rgba(29,47,70,.15)}
+.app-download-btn:hover{transform:translateY(-1px);background:#172337}
+@media(max-width:380px){.app-download-card{align-items:flex-start;flex-direction:column}.app-download-btn{width:100%}}
+.player-clan-link .player-clan-copy span{color:#606b7a!important;-webkit-text-fill-color:#606b7a!important}
 </style>
 
   <meta name="google-site-verification" content="Gp8DVuMYbp-vC1da-IQYk-xv1tf-mH-btZ_vGcsroGk" />
@@ -2761,30 +2489,17 @@ input::placeholder,textarea::placeholder { color:#737986!important; opacity:1; }
 
   <!-- FOOTER -->
   <footer class="footer">
-
-    <div>
-      Custom Base Nama:
-      <a
-        class="basenama-link"
-        href="https://mujib-syarif.basenama.workers.dev"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Klik Di Sini
-      </a>
+    <div class="footer-links">
+      <span>BaseNama: <a class="basenama-link" href="https://mujib-syarif.basenama.workers.dev" target="_blank" rel="noopener noreferrer">Custom base</a></span>
+      <span>TikTok: <a href="https://tiktok.com/@mujib_syarif" target="_blank" rel="noopener noreferrer">@mujib_syarif</a></span>
     </div>
-
-    <div>
-      TikTok:
-      <a
-        href="https://tiktok.com/@mujib_syarif"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        @mujib_syarif
-      </a>
+    <div class="app-download-card">
+      <div class="app-download-copy">
+        <strong>Sarjana Checker untuk Android</strong>
+        <span>Pasang APK versi terbaru langsung dari sini. Build otomatis setiap rilis aplikasi.</span>
+      </div>
+      <a class="app-download-btn" href="https://github.com/mujib-syarif/sarjanacheck/releases/latest" target="_blank" rel="noopener noreferrer">Unduh APK</a>
     </div>
-
   </footer>
 
   <button type="button" id="backToBottom" aria-label="Ke bagian bawah" title="Ke bagian bawah"><span aria-hidden="true">↓</span></button>
@@ -3586,6 +3301,43 @@ function playerLinkHTML(name, tag, extraClass) {
     label + '</button>';
 
 }
+
+/* Inline account-age lookup: show an estimate in the player card. */
+document.addEventListener('click', async function(event) {
+  const button = event.target && event.target.closest ? event.target.closest('[data-account-age-check]') : null;
+  if (!button) return;
+  const card = button.closest('[data-account-age-tag]');
+  if (!card) return;
+  const tag = String(card.getAttribute('data-account-age-tag') || '').replace(/[^A-Z0-9]/gi,'');
+  if (!tag) return;
+  const result = card.querySelector('[data-age-result]');
+  const status = card.querySelector('[data-age-status]');
+  button.disabled = true;
+  button.textContent = 'Memeriksa…';
+  result.hidden = true;
+  status.hidden = false;
+  status.textContent = 'Mengambil estimasi usia akun…';
+  try {
+    const endpoint = 'https://clashma.com/tracker/age?tag=' + encodeURIComponent(tag);
+    const response = await fetch(endpoint, {method:'GET',mode:'cors',credentials:'omit',cache:'no-store'});
+    if (!response.ok) throw new Error('Sumber estimasi merespons HTTP ' + response.status);
+    const sourceText = await response.text();
+    const doc = new DOMParser().parseFromString(sourceText,'text/html');
+    const bodyText = String(doc.body && doc.body.textContent || '').replace(/\s+/g,' ').trim();
+    const match = bodyText.match(/(?:account|created|creation|joined|made|registered|dibuat|pembuatan)[^0-9]{0,55}((?:19|20)\d{2})/i)
+      || bodyText.match(/((?:19|20)\d{2})[^.]{0,45}(?:account|created|creation|joined|made|registered|dibuat|pembuatan)/i);
+    if (!match) throw new Error('Tahun estimasi tidak terbaca dari sumber.');
+    result.textContent = 'Perkiraan dibuat: ' + match[1];
+    result.hidden = false;
+    status.textContent = 'Sumber: Clashma · estimasi komunitas, bukan catatan resmi Supercell.';
+    button.textContent = 'Periksa lagi';
+  } catch (error) {
+    status.textContent = (error && error.message ? error.message : 'Pemeriksaan gagal.') + ' Browser mungkin memblokir akses lintas situs.';
+    button.textContent = 'Coba lagi';
+  } finally {
+    button.disabled = false;
+  }
+});
 
 document.addEventListener(
   'click',
@@ -5579,11 +5331,7 @@ function renderPlayer(player) {
     clanTagValue
 
       ? `
-        <button
-          type="button"
-          class="player-clan-link"
-          onclick="openClan('${escapeHTML(clanTagValue)}')"
-        >
+        <div class="player-clan-link" role="group" aria-label="Klan pemain">
 
           ${badgeImage(
             player.clan,
@@ -5604,12 +5352,11 @@ function renderPlayer(player) {
 
             <span>
               ${escapeHTML(clanTagValue)}
-              · Buka detail clan
             </span>
 
           </span>
 
-        </button>
+        </div>
       `
 
       : `
@@ -5862,16 +5609,14 @@ function renderPlayer(player) {
         ${escapeHTML(player.tag)}
       </div>
 
-      <div class="account-age-card">
+      <div class="account-age-card" data-account-age-tag="${escapeHTML(String(player.tag || '').replace(/^#/,''))}">
         <div class="account-age-copy">
-          <div class="account-age-title">Perkiraan Tahun Dibuat</div>
-          <div class="account-age-desc">Estimasi berdasarkan Player Tag dari Clashma. Bukan tanggal resmi Supercell.</div>
+          <div class="account-age-title">Estimasi usia akun</div>
+          <div class="account-age-desc">Perkiraan tahun pembuatan berdasarkan Player Tag. Bukan tanggal resmi Supercell.</div>
+          <strong class="account-age-result" data-age-result hidden></strong>
+          <span class="account-age-status" data-age-status hidden></span>
         </div>
-        <a class="account-age-link"
-           href="https://clashma.com/tracker/age?tag=${encodeURIComponent(String(player.tag || '').replace(/^#/,''))}"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="Lihat perkiraan tahun pembuatan akun di Clashma">Cek usia akun</a>
+        <button type="button" class="account-age-link" data-account-age-check>Cek usia akun</button>
       </div>
 
       ${clanHTML}
