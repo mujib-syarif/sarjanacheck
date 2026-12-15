@@ -2792,9 +2792,28 @@ const EPIC_EQUIPMENT = new Set([
 
   'rocket backpack',
   'reverse card',
-  'revenge deck'
+  'revenge deck',
+
+  /* Legendary (Des 2026). Tampil dengan gaya epic; batas level
+     dihitung terpisah lewat LEGENDARY_EQUIPMENT. */
+  'blizzard axe'
 
 ]);
+
+/* Rarity Legendary: batas levelnya beda dari common/epic. */
+const LEGENDARY_EQUIPMENT = new Set([
+  'blizzard axe'
+]);
+
+/* Batas level Legendary per Town Hall (TH16: 30, TH18+: 33).
+   TH17 = 30 (perkiraan, belum dikonfirmasi sumber resmi).
+   Kalau API memberi maxLevelForTownHall, nilai API yang dipakai. */
+const LEGENDARY_TH_CAP = {
+  16:30,
+  17:30,
+  18:33,
+  19:33
+};
 
 
 /* ============================================================
@@ -2814,7 +2833,8 @@ const HERO_EQUIPMENT_GROUPS = [
       'Giant Gauntlet',
       'Spiky Ball',
       'Snake Bracelet',
-      'Stick Horse'
+      'Stick Horse',
+      'Blizzard Axe'
     ]
   },
 
@@ -3645,6 +3665,39 @@ function equipmentMaxFor(
 
   const th =
     number(player.townHallLevel);
+
+  const rawName =
+    firstValue(
+      item.name,
+      item.equipmentName,
+      ''
+    );
+
+  const nameKey =
+    assetKey(rawName);
+
+  if (
+    LEGENDARY_EQUIPMENT.has(
+      EQUIPMENT_ALIASES[nameKey] ||
+      nameKey
+    )
+  ) {
+
+    const legendaryCap =
+      LEGENDARY_TH_CAP[th];
+
+    if (legendaryCap) {
+      return legendaryCap;
+    }
+
+    return number(
+      firstValue(
+        item.maxLevel,
+        item.max
+      )
+    );
+
+  }
 
   const cap =
     EQUIPMENT_TH_CAP[th];
