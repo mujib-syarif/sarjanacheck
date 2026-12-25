@@ -1764,6 +1764,23 @@
       color:var(--gold2);
     }
 
+    /* Link BaseNama punya warna biru tetap; di atas background musim
+       terlalu gelap, jadi ikut warna link footer lainnya. */
+    body.season-on .footer .footer-links a,
+    body.season-on .footer .basenama-link {
+      color:var(--gold2) !important;
+      -webkit-text-fill-color:var(--gold2) !important;
+    }
+
+    body.season-on .footer .footer-links span {
+      color:#f3e6e9 !important;
+      -webkit-text-fill-color:#f3e6e9 !important;
+    }
+
+    body.season-on .footer-links {
+      text-shadow:0 1px 3px rgba(0,0,0,.85);
+    }
+
     .season-tag {
       display:block;
       margin-top:3px;
@@ -2497,7 +2514,7 @@ input::placeholder,textarea::placeholder{color:#6c7583!important;opacity:1}
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-links">
-      <span>BaseNama: <a class="basenama-link" href="https://mujib-syarif.basenama.workers.dev" target="_blank" rel="noopener noreferrer">Custom base</a></span>
+      <span>BaseNama: <a class="basenama-link" href="https://mujib-syarif.mujib.workers.dev" target="_blank" rel="noopener noreferrer">Custom base</a></span>
       <span>TikTok: <a href="https://tiktok.com/@mujib_syarif" target="_blank" rel="noopener noreferrer">@mujib_syarif</a></span>
     </div>
     <div class="app-download-card">
