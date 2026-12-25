@@ -3,6 +3,7 @@
   "name": "The Winter Hunt",
   "startDate": "2026-12-01",
   "endDate": "2027-01-01",
+  "background": "assets/bg/2026-12-forge-master-blizzard-axe.jpg",
   "theme": {
     "accent": "#183b68",
     "accent2": "#28649a",
