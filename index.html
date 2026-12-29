@@ -1009,11 +1009,30 @@
     }
 
     .member-th {
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      min-width:34px;
       color:var(--accent2);
       font-weight:800;
       font-size:12px;
       text-align:right;
       white-space:nowrap;
+    }
+
+    .member-th-icon {
+      display:block;
+      width:34px;
+      height:34px;
+      object-fit:contain;
+      flex:0 0 34px;
+      filter:drop-shadow(0 1px 2px rgba(0,0,0,.16));
+    }
+
+    .member-th-fallback {
+      font-size:11px;
+      font-weight:800;
+      color:var(--accent2);
     }
 
     .member-xp {
@@ -10247,10 +10266,20 @@ function renderCwl(data) {
                       </small>
                     </span>
 
-                    <span class="member-th">
-                      TH ${escapeHTML(
-                        member.townHallLevel || '-'
-                      )}
+                    <span class="member-th" aria-label="Town Hall ${escapeHTML(member.townHallLevel || 'tidak diketahui')}">
+                      ${
+                        Number(member.townHallLevel) >= 1 &&
+                        Number(member.townHallLevel) <= 10
+                          ? `<img
+                              class="member-th-icon"
+                              src="assets/town-halls/th-${Number(member.townHallLevel)}.png"
+                              alt="TH ${escapeHTML(member.townHallLevel)}"
+                              loading="lazy"
+                              decoding="async"
+                              onerror="this.hidden=true;this.nextElementSibling.hidden=false"
+                            ><span class="member-th-fallback" hidden>TH ${escapeHTML(member.townHallLevel)}</span>`
+                          : `<span class="member-th-fallback">TH ${escapeHTML(member.townHallLevel || '-')}</span>`
+                      }
                     </span>
 
                   </button>
