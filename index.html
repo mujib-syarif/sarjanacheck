@@ -2355,20 +2355,27 @@ input::placeholder,textarea::placeholder{color:#6c7583!important;opacity:1}
 </style>
 <style>
 /* Shared roster presentation for Classic War and CWL */
-/* Classic War & CWL shared roster - compact two-column cards */
+/* Classic War & CWL shared roster - compact side-by-side comparison */
 .war-roster-modern{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:start;margin-top:10px}
 .war-roster-column{display:grid;gap:7px;min-width:0}
-.war-roster-modern .war-roster-side{display:flex;align-items:center;min-height:42px;padding:8px 12px;margin:0 0 2px;border-radius:10px;background:#e8edf5;color:#263247;font-size:13px;font-weight:850;overflow-wrap:anywhere}
-.war-roster-modern .war-roster-cell{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:start;gap:9px;min-height:72px;padding:12px 10px;border:1px solid #cbd4e1;border-radius:13px;background:#e9edf3;box-shadow:0 1px 2px rgba(20,32,50,.06)}
-.war-roster-modern .war-roster-no{padding-top:1px;color:#526174;font-size:13px;font-weight:850}
-.war-roster-modern .war-roster-main{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
-.war-roster-modern .war-roster-player-link{display:block;max-width:100%;padding:0;border:0;border-radius:0;background:transparent;color:#202a39!important;-webkit-text-fill-color:#202a39!important;text-align:left;text-decoration:none;font-size:13px;font-weight:850;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.war-roster-modern .war-roster-side{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:52px;padding:8px 10px;margin:0 0 2px;border:1px solid #cbd4e1;border-radius:11px;background:#e8edf5;color:#263247;font-size:12px;font-weight:850;line-height:1.3;overflow-wrap:anywhere}
+.war-roster-modern .war-roster-side small{font-size:9px;font-weight:900;letter-spacing:.55px;color:#526174}
+.war-roster-modern .is-home .war-roster-side{border-color:#bfd4ef;background:linear-gradient(145deg,#e8f2ff,#dceaff);color:#174779}
+.war-roster-modern .is-home .war-roster-side small{color:#28649e}
+.war-roster-modern .is-away .war-roster-side{border-color:#efc8ce;background:linear-gradient(145deg,#fff0f1,#fbe3e6);color:#842b3b}
+.war-roster-modern .is-away .war-roster-side small{color:#a13c4e}
+.war-roster-modern .war-roster-cell{display:grid;grid-template-columns:23px minmax(0,1fr);align-items:start;gap:6px;min-height:60px;padding:9px 7px;border:1px solid #cbd4e1;border-radius:11px;background:#fff;box-shadow:0 2px 5px rgba(20,32,50,.045)}
+.war-roster-modern .war-roster-no{padding-top:1px;color:#526174;font-size:11px;font-weight:850}
+.war-roster-modern .war-roster-main{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.war-roster-modern .war-roster-player-link{display:block;max-width:100%;padding:0;border:0;border-radius:0;background:transparent;color:#202a39!important;-webkit-text-fill-color:#202a39!important;text-align:left;text-decoration:none;font-size:12px;font-weight:850;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
 .war-roster-modern button.war-roster-player-link{cursor:pointer}
 .war-roster-modern button.war-roster-player-link:hover{text-decoration:underline;color:#174f9b!important;-webkit-text-fill-color:#174f9b!important}
-.war-roster-modern .war-roster-th{color:#a52b49;font-size:12px;font-weight:900;white-space:nowrap}
+.war-roster-modern .war-roster-th{color:#596779;font-size:10px;font-weight:850;white-space:nowrap}
+.war-roster-modern .is-home .war-roster-th{color:#28649e}
+.war-roster-modern .is-away .war-roster-th{color:#a13c4e}
 .war-roster-modern .war-roster-cell.is-empty{display:none}
-@media(max-width:520px){.war-roster-modern{gap:7px}.war-roster-column{gap:6px}.war-roster-modern .war-roster-cell{grid-template-columns:22px minmax(0,1fr);gap:7px;min-height:68px;padding:10px 8px}.war-roster-modern .war-roster-player-link{font-size:12px}.war-roster-modern .war-roster-no{font-size:12px}.war-roster-modern .war-roster-th{font-size:11px}.war-roster-modern .war-roster-side{min-height:46px;padding:8px;font-size:11px}}
-@media(max-width:360px){.war-roster-modern{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.war-roster-modern{gap:6px}.war-roster-column{gap:5px}.war-roster-modern .war-roster-cell{grid-template-columns:19px minmax(0,1fr);gap:5px;min-height:56px;padding:8px 6px}.war-roster-modern .war-roster-player-link{font-size:11px}.war-roster-modern .war-roster-no{font-size:10px}.war-roster-modern .war-roster-th{font-size:9px}.war-roster-modern .war-roster-side{min-height:48px;padding:7px;font-size:10px}.war-roster-modern .war-roster-side small{font-size:8px}}
+@media(max-width:360px){.war-roster-modern{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.war-roster-modern .war-roster-cell{grid-template-columns:16px minmax(0,1fr);gap:4px;padding:7px 5px}.war-roster-modern .war-roster-player-link{font-size:10px}.war-roster-modern .war-roster-no{font-size:9px}.war-roster-modern .war-roster-side{padding:6px;font-size:9px}}
 </style>
 </head>
 
@@ -9406,8 +9413,8 @@ function warRosterComparisonHTML(leftSide,rightSide) {
     const player=playerLinkHTML(member.name||'-',cleanTag(member.tag),'war-roster-player-link');
     return '<article class="war-roster-cell"><span class="war-roster-no">'+position+'.</span><div class="war-roster-main">'+player+'<b class="war-roster-th">TH '+escapeHTML(th)+'</b></div></article>';
   };
-  const side=(data,label,members)=>'<section class="war-roster-column"><div class="war-roster-side">'+escapeHTML(firstValue(data&&data.name,label))+'</div>'+members.map(cell).join('')+'</section>';
-  return '<div class="war-roster-table war-roster-modern">'+side(leftSide,'Klan sendiri',left)+side(rightSide,'Klan lawan',right)+'</div>';
+  const side=(data,label,members,sideClass,sideLabel)=>'<section class="war-roster-column '+sideClass+'"><div class="war-roster-side"><span>'+escapeHTML(firstValue(data&&data.name,label))+'</span><small>'+sideLabel+'</small></div>'+members.map(cell).join('')+'</section>';
+  return '<div class="war-roster-table war-roster-modern">'+side(leftSide,'Klan sendiri',left,'is-home','KLAN KITA')+side(rightSide,'Klan lawan',right,'is-away','LAWAN')+'</div>';
 }
 
 function currentWarMemberHTML(member,state) {
