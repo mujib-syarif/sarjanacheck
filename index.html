@@ -1146,6 +1146,8 @@
       min-width:0;
     }
 
+    .player-clan-open{min-width:0;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;color:inherit;font:inherit}
+    .player-clan-open:hover strong{text-decoration:underline;color:var(--accent2)}
     .player-clan-copy strong,
     .player-clan-copy span {
       display:block;
@@ -5420,7 +5422,12 @@ function renderPlayer(player) {
             ''
           )}
 
-          <span class="player-clan-copy">
+          <button
+            type="button"
+            class="player-clan-copy player-clan-open"
+            onclick="openClan('${escapeHTML(clanTagValue)}')"
+            title="Buka profil clan"
+          >
 
             <strong>
               ${escapeHTML(
@@ -5436,7 +5443,7 @@ function renderPlayer(player) {
               ${escapeHTML(clanTagValue)}
             </span>
 
-          </span>
+          </button>
 
         </div>
       `
