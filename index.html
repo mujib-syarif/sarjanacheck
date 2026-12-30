@@ -2392,10 +2392,12 @@ input::placeholder,textarea::placeholder{color:#6c7583!important;opacity:1}
 .war-roster-modern button.war-roster-player-link{cursor:pointer}
 .war-roster-modern button.war-roster-player-link:hover{text-decoration:underline;color:#174f9b!important;-webkit-text-fill-color:#174f9b!important}
 .war-roster-modern .war-roster-th{color:#596779;font-size:10px;font-weight:850;white-space:nowrap}
+.war-roster-modern .war-roster-th-icon{display:block;width:31px;height:31px;object-fit:contain;flex:0 0 31px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.16))}
+.war-roster-modern .war-roster-th-fallback{color:#596779;font-size:10px;font-weight:850;white-space:nowrap}
 .war-roster-modern .is-home .war-roster-th{color:#28649e}
 .war-roster-modern .is-away .war-roster-th{color:#a13c4e}
 .war-roster-modern .war-roster-cell.is-empty{display:none}
-@media(max-width:520px){.war-roster-modern{gap:6px}.war-roster-column{gap:5px}.war-roster-modern .war-roster-cell{grid-template-columns:19px minmax(0,1fr);gap:5px;min-height:56px;padding:8px 6px}.war-roster-modern .war-roster-player-link{font-size:11px}.war-roster-modern .war-roster-no{font-size:10px}.war-roster-modern .war-roster-th{font-size:9px}.war-roster-modern .war-roster-side{min-height:48px;padding:7px;font-size:10px}.war-roster-modern .war-roster-side small{font-size:8px}}
+@media(max-width:520px){.war-roster-modern{gap:6px}.war-roster-column{gap:5px}.war-roster-modern .war-roster-cell{grid-template-columns:19px minmax(0,1fr);gap:5px;min-height:56px;padding:8px 6px}.war-roster-modern .war-roster-player-link{font-size:11px}.war-roster-modern .war-roster-no{font-size:10px}.war-roster-modern .war-roster-th{font-size:9px} .war-roster-modern .war-roster-th-icon{width:27px;height:27px;flex-basis:27px}.war-roster-modern .war-roster-side{min-height:48px;padding:7px;font-size:10px}.war-roster-modern .war-roster-side small{font-size:8px}}
 @media(max-width:360px){.war-roster-modern{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.war-roster-modern .war-roster-cell{grid-template-columns:16px minmax(0,1fr);gap:4px;padding:7px 5px}.war-roster-modern .war-roster-player-link{font-size:10px}.war-roster-modern .war-roster-no{font-size:9px}.war-roster-modern .war-roster-side{padding:6px;font-size:9px}}
 </style>
 </head>
@@ -9437,7 +9439,11 @@ function warRosterComparisonHTML(leftSide,rightSide) {
     const position=number(member.mapPosition)||index+1;
     const th=firstValue(member.townHallLevel,member.townhallLevel,member.townHall,'-');
     const player=playerLinkHTML(member.name||'-',cleanTag(member.tag),'war-roster-player-link');
-    return '<article class="war-roster-cell"><span class="war-roster-no">'+position+'.</span><div class="war-roster-main">'+player+'<b class="war-roster-th">TH '+escapeHTML(th)+'</b></div></article>';
+    const thLevel=Number(th);
+    const thVisual=Number.isInteger(thLevel)&&thLevel>=1&&thLevel<=10
+      ? '<img class="war-roster-th-icon" src="assets/town-halls/th-'+thLevel+'.png" alt="Town Hall '+thLevel+'" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="war-roster-th-fallback" hidden>TH '+escapeHTML(th)+'</span>'
+      : '<span class="war-roster-th-fallback">TH '+escapeHTML(th)+'</span>';
+    return '<article class="war-roster-cell"><span class="war-roster-no">'+position+'.</span><div class="war-roster-main">'+player+thVisual+'</div></article>';
   };
   const side=(data,label,members,sideClass,sideLabel)=>'<section class="war-roster-column '+sideClass+'"><div class="war-roster-side"><span>'+escapeHTML(firstValue(data&&data.name,label))+'</span><small>'+sideLabel+'</small></div>'+members.map(cell).join('')+'</section>';
   return '<div class="war-roster-table war-roster-modern">'+side(leftSide,'Klan sendiri',left,'is-home','KLAN KITA')+side(rightSide,'Klan lawan',right,'is-away','LAWAN')+'</div>';
