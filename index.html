@@ -9440,8 +9440,30 @@ function warRosterComparisonHTML(leftSide,rightSide) {
     const th=firstValue(member.townHallLevel,member.townhallLevel,member.townHall,'-');
     const player=playerLinkHTML(member.name||'-',cleanTag(member.tag),'war-roster-player-link');
     const thLevel=Number(th);
-    const thVisual=Number.isInteger(thLevel)&&thLevel>=1&&thLevel<=10
-      ? '<img class="war-roster-th-icon" src="assets/town-halls/th-'+thLevel+'.png" alt="Town Hall '+thLevel+'" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="war-roster-th-fallback" hidden>TH '+escapeHTML(th)+'</span>'
+    const thIconFiles={
+      1:'assets/town-halls/th-1.png',
+      2:'assets/town-halls/th-2.png',
+      3:'assets/town-halls/th-3.png',
+      4:'assets/town-halls/th-4.png',
+      5:'assets/town-halls/th-5.png',
+      6:'assets/town-halls/th-6.png',
+      7:'assets/town-halls/th-7.png',
+      8:'assets/town-halls/th-8.png',
+      9:'assets/town-halls/th-9.png',
+      10:'assets/town-halls/th-10.png',
+      11:'Building_HV_Town_Hall_level_11.png',
+      12:'Building_HV_Town_Hall_level_12_1.png',
+      13:'Building_HV_Town_Hall_level_13_3.png',
+      14:'Building_HV_Town_Hall_level_14_1.png',
+      15:'Building_HV_Town_Hall_level_15_3.png',
+      16:'Building_HV_Town_Hall_level_16_1.png',
+      17:'TH17_HV_04.png',
+      18:'TH18_Transparent_Cam02_Cold_4K.png',
+      19:'th19_building_ingame.png'
+    };
+    const thIcon=thIconFiles[thLevel];
+    const thVisual=thIcon
+      ? '<img class="war-roster-th-icon" src="'+thIcon+'" alt="Town Hall '+thLevel+'" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="war-roster-th-fallback" hidden>TH '+escapeHTML(th)+'</span>'
       : '<span class="war-roster-th-fallback">TH '+escapeHTML(th)+'</span>';
     return '<article class="war-roster-cell"><span class="war-roster-no">'+position+'.</span><div class="war-roster-main">'+player+thVisual+'</div></article>';
   };
