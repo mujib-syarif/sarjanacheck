@@ -2305,12 +2305,10 @@ input::placeholder,textarea::placeholder{color:#6c7583!important;opacity:1}
 .clan-th-table .selected td:first-child{background:#e7f0fb!important}
 .account-age-card{align-items:center}.account-age-result{display:block;margin-top:5px;font-size:12px;font-weight:850;color:#244e78}.account-age-status{display:block;margin-top:3px;color:#606b7a;font-size:10px;line-height:1.4}
 .account-age-link:disabled{opacity:.58;cursor:wait}.account-age-link{color:#fff!important;-webkit-text-fill-color:#fff!important}.account-age-result[hidden],.account-age-status[hidden]{display:none!important}
-.footer{display:grid;gap:8px;justify-items:center;color:#566273;padding-bottom:14px}.footer-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 16px}.footer-links a{color:#245b91!important;-webkit-text-fill-color:#245b91!important}
-.app-download-card{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(100%,460px);margin-top:7px;padding:14px 15px;border:1px solid #c8d6e5;border-radius:18px;background:linear-gradient(120deg,#f7fbff,#e8f1fb 68%,#fff8e8);box-shadow:0 8px 22px rgba(28,56,91,.10),inset 0 1px 0 #fff}
-.app-download-copy{min-width:0;text-align:left}.app-download-copy strong{display:block;color:#233047;font-size:13px}.app-download-copy span{display:block;margin-top:3px;color:#5e6b7d;font-size:10px;line-height:1.4}
-.app-download-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 14px;border-radius:999px;background:#243044;color:#fff!important;-webkit-text-fill-color:#fff!important;text-decoration:none;font-size:11px;font-weight:850;box-shadow:0 5px 12px rgba(29,47,70,.15)}
-.app-download-btn:hover{transform:translateY(-1px);background:#172337}
-@media(max-width:380px){.app-download-card{align-items:flex-start;flex-direction:column}.app-download-btn{width:100%}}
+.footer{display:grid;gap:8px;justify-items:center;color:#566273;padding-bottom:14px}.footer-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 14px}.footer-links a{color:#245b91!important;-webkit-text-fill-color:#245b91!important}
+.footer-links .app-download-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 12px;border:1px solid #8fa4bd;border-radius:10px;background:rgba(255,255,255,.72);color:#243b59!important;-webkit-text-fill-color:#243b59!important;text-decoration:none;font-size:10px;font-weight:850;letter-spacing:.02em;box-shadow:0 2px 7px rgba(29,47,70,.08)}
+.footer-links .app-download-btn:hover{transform:translateY(-1px);border-color:#526f91;background:#eef4fb}
+@media(max-width:380px){.footer-links{gap:8px 10px}.footer-links .app-download-btn{min-height:32px;padding:6px 10px}}
 .player-clan-link .player-clan-copy span{color:#465366!important;-webkit-text-fill-color:#465366!important}
 
 /* Kontras teks sekunder: tetap lembut, tetapi terbaca jelas di kartu terang. */
@@ -2544,15 +2542,9 @@ input::placeholder,textarea::placeholder{color:#6c7583!important;opacity:1}
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-links">
-      <span>BaseNama: <a class="basenama-link" href="https://mujib-syarif.mujib.workers.dev" target="_blank" rel="noopener noreferrer">Custom base</a></span>
-      <span>TikTok: <a href="https://tiktok.com/@mujib_syarif" target="_blank" rel="noopener noreferrer">@mujib_syarif</a></span>
-    </div>
-    <div class="app-download-card">
-      <div class="app-download-copy">
-        <strong>Sarjana Checker untuk Android</strong>
-        <span>Pasang APK versi terbaru langsung dari sini. Build otomatis setiap rilis aplikasi.</span>
-      </div>
-      <a class="app-download-btn" href="https://github.com/mujib-syarif/sarjanacheck/releases/latest/download/SarjanaCheck-latest.apk" target="_blank" rel="noopener noreferrer">Unduh APK</a>
+      <span>BaseNama: <a class="basenama-link" href="https://mujib-syarif.mujib.workers.dev/" target="_blank" rel="noopener noreferrer">Desain Base Nama</a></span>
+      <span>TikTok: <a href="https://tiktok.com/@mujib_syarif" target="_blank" rel="noopener noreferrer">@Mujib S.Coc.</a></span>
+      <a class="app-download-btn" id="appDownloadBtn" href="https://github.com/mujib-syarif/sarjanacheck/releases/latest/download/SarjanaCheck-latest.apk" target="_blank" rel="noopener noreferrer">UNDUH APK (Android)</a>
     </div>
   </footer>
 
@@ -10741,6 +10733,18 @@ document.addEventListener('DOMContentLoaded',function(){
   upButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
   downButton.addEventListener('click',()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'}));
   update();
+});
+document.addEventListener('DOMContentLoaded',function(){
+  const downloadButton=document.getElementById('appDownloadBtn');
+  if(!downloadButton)return;
+  const storageKey='sarjanaCheckerApkDownloaded';
+  try {
+    if(localStorage.getItem(storageKey)==='1') downloadButton.textContent='UPDATE APK';
+  } catch (_) {}
+  downloadButton.addEventListener('click',function(){
+    downloadButton.textContent='UPDATE APK';
+    try { localStorage.setItem(storageKey,'1'); } catch (_) {}
+  });
 });
 </script>
 </body>
